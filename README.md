@@ -2,6 +2,8 @@
 
 > Make your git history beautiful with emojis and smart commits
 
+gitpretty is a command-line toolkit (npm package `gitglow`, command `gitpretty`) that adds gitmoji emoji to your git workflow: emoji commits, branches, merges, tags, stashes, pretty logs, a commit-message linter and a changelog generator. Requires bash 4+, git and Node 18+.
+
 [![npm](https://img.shields.io/badge/npm-gitglow-red.svg)](https://npmjs.com/package/gitglow)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -44,7 +46,26 @@ git clone https://github.com/nirholas/gitpretty.git /path/to/gitpretty
 ```
 
 The shell scripts under `scripts/` are executable and can be run directly from
-the clone — no build step is required.
+the clone, and `node bin/cli.js <command>` works without installing anything.
+No build step is required.
+
+### Quickstart
+
+```bash
+cd your-repo
+git add -A
+gitpretty commit "fix login redirect"   # 🐛 Fix login redirect
+gitpretty log graph                      # pretty history
+gitpretty --help                         # every command
+```
+
+Want to see everything first without touching a real repo? Run the guided tour
+in a throwaway repository: `bash examples/demo.sh` (see
+[docs/getting-started.md](docs/getting-started.md) and
+[docs/examples.md](docs/examples.md)).
+
+Run the test suite with `npm test`; it drives the real CLI and scripts against
+temporary git repositories.
 
 ---
 

@@ -1,158 +1,79 @@
 # gitpretty examples
 
-Make your git history beautiful - emoji commits, pretty logs, and aesthetic workflows
+Every snippet below runs as written inside a git repository. Replace `gitpretty` with `node /path/to/gitpretty/bin/cli.js` if you have not installed it. The full tour in one command: `bash examples/demo.sh`.
 
-## Example 1
+## Commit with an automatic emoji
 
-```text
-**After:** ✨
+```bash
+git add -A
+gitpretty commit "add user dashboard"      # ✨ Add user dashboard
+gitpretty commit "fix: handle empty cart"  # 🐛 Handle empty cart (explicit type prefix)
 ```
 
-## Example 2
+Messages are passed to git verbatim: quotes, `$` and backticks are not interpreted by a shell.
 
-```text
----
+## Conventional commit with a scope
 
-## 🚀 Installation
-
-### From npm (published as `gitglow`)
+```bash
+git add src/auth/login.js
+bash scripts/smart-commit.sh -d feat "add OAuth2 login"   # preview only
+bash scripts/smart-commit.sh feat "add OAuth2 login"      # ✨ feat(auth): Add OAuth2 login
+bash scripts/smart-commit.sh fix billing "round totals"   # explicit scope
 ```
 
-## Example 3
+The scope is the first staged directory (the one below `src/` when the path starts with `src/`). A file at the repository root gets no scope.
 
-```text
-This installs the `gitpretty` command globally.
+## Branch, work, merge
 
-### From source
+```bash
+gitpretty branch feature login-page        # creates feature/login-page
+git commit -am "✨ Add login page"
+git checkout main
+gitpretty merge feature/login-page --no-ff # asks before merging, then before deleting the branch
 ```
 
-## Example 4
+## Read your history
 
-```text
-The shell scripts under `scripts/` are executable and can be run directly from
-the clone — no build step is required.
-
----
-
-## 📖 How to Use
-
-### Quick Commit (Most Common)
-
-Stage your changes and commit with a simple description:
+```bash
+gitpretty log            # one line per commit
+gitpretty log graph -n 20
+gitpretty log today
+gitpretty log author
 ```
 
-## Example 5
+## Release notes and tags
 
-```text
-The script automatically detects the commit type from your message:
-
-| Your message | Becomes |
-|--------------|---------|
-| `"add new feature"` | ✨ Add new feature |
-| `"fix login error"` | 🐛 Fix login error |
-| `"update readme"` | 📝 Update readme |
-| `"refactor auth module"` | ♻️ Refactor auth module |
-| `"remove old code"` | 🗑️ Remove old code |
-
-### Smart Commit (Detailed Messages)
-
-For more descriptive, conventional commit messages:
+```bash
+gitpretty tag 1.2.0 minor   # shows notes for the commits since the previous tag, asks before tagging
 ```
 
-## Example 6
+## Check that a history follows the convention
 
-```text
-The description is capitalized automatically, and the commit body lists the
-staged files and a change summary.
-
-**Commit types:**
-| Type | Emoji | Use for |
-|------|-------|---------|
-| `feat` | ✨ | New features |
-| `fix` | 🐛 | Bug fixes |
-| `docs` | 📝 | Documentation |
-| `style` | 💄 | Formatting, CSS |
-| `refactor` | ♻️ | Code restructuring |
-| `perf` | ⚡ | Performance improvements |
-| `test` | ✅ | Adding tests |
-| `chore` | 🔧 | Maintenance tasks |
-| `ci` | 👷 | CI/CD changes |
-| `build` | 🏗️ | Build system |
-| `security` | 🔐 | Security fixes |
-| `deploy` | 🚀 | Deployments |
-
----
-
-## 🛠️ All Scripts
-
-### Committing
-
-| Script | What it does | Example |
-|--------|--------------|---------|
-| `emoji-commit.sh` | Quick commit with auto-emoji | `git add -A && ~/.gitpretty/scripts/emoji-commit.sh "add feature"` |
-| `smart-commit.sh` | Conventional commits with scope | `git add -A && ~/.gitpretty/scripts/smart-commit.sh feat auth "add login"` |
-| `commit-lint.sh` | Validate commit message format | `~/.gitpretty/scripts/commit-lint.sh` |
-
-### Branching & Merging
-
-| Script | What it does | Example |
-|--------|--------------|---------|
-| `emoji-branch.sh` | Create pretty branch names | `~/.gitpretty/scripts/emoji-branch.sh feature login-page` |
-| `emoji-merge.sh` | Merge with emoji message | `~/.gitpretty/scripts/emoji-merge.sh feature/auth` |
-| `emoji-tag.sh` | Create tagged releases | `~/.gitpretty/scripts/emoji-tag.sh v1.0.0 major` |
-
-### Viewing History
-
-| Script | What it does | Example |
-|--------|--------------|---------|
-| `emoji-log.sh` | Pretty git log views | `~/.gitpretty/scripts/emoji-log.sh graph` |
-| `emoji-log.sh` | Today's commits | `~/.gitpretty/scripts/emoji-log.sh today` |
-| `emoji-log.sh` | This week's commits | `~/.gitpretty/scripts/emoji-log.sh week` |
-
-### Stashing
-
-| Script | What it does | Example |
-|--------|--------------|---------|
-| `emoji-stash.sh` | Save work in progress | `~/.gitpretty/scripts/emoji-stash.sh save wip "testing auth"` |
-| `emoji-stash.sh` | List stashes | `~/.gitpretty/scripts/emoji-stash.sh list` |
-
-### Repository Tools
-
-| Script | What it does | Example |
-|--------|--------------|---------|
-| `file-tree.sh` | Show repo structure | `~/.gitpretty/scripts/file-tree.sh` |
-| `repo-stats.sh` | Repository statistics | `~/.gitpretty/scripts/repo-stats.sh` |
-| `changelog-gen.sh` | Generate changelog | `~/.gitpretty/scripts/changelog-gen.sh` |
-| `git-beautify.sh` | Beautify existing history | `~/.gitpretty/scripts/git-beautify.sh` |
-
-### Setup
-
-| Script | What it does | Example |
-|--------|--------------|---------|
-| `emoji-hooks.sh` | Install auto-emoji git hooks | `~/.gitpretty/scripts/emoji-hooks.sh install` |
-
----
-
-## 🪝 Auto-Emoji Hooks
-
-Install once, and every commit automatically gets emojis:
+```bash
+bash scripts/commit-lint.sh --last 20 --fix   # suggests an emoji for each commit that lacks one
+bash scripts/commit-lint.sh --strict          # exit 1 when any commit lacks one (usable in CI)
 ```
 
-## Example 7
+## Generate a changelog
 
-```text
----
-
-## ⚙️ Git Aliases (Optional)
-
-Add to your `~/.gitconfig` for shorter commands:
+```bash
+bash scripts/changelog-gen.sh --since v1.0.0 --output CHANGELOG.md
+bash scripts/changelog-gen.sh --format json   # machine-readable
 ```
 
-## Example 8
+Commits are grouped by their leading emoji (Features, Bug Fixes, Documentation, ...). Commits without a listed emoji go under "Other".
 
-```text
-Then use:
+## Install the auto-emoji hook
+
+```bash
+gitpretty hooks install
+git commit -m "add a feature"   # becomes "✨ add a feature"
+gitpretty hooks uninstall
 ```
 
+## Repository stats and file tree
 
-Every snippet above is taken from the [repository documentation](https://github.com/nirholas/gitpretty#readme).
+```bash
+bash scripts/repo-stats.sh
+bash scripts/file-tree.sh . --depth 2 --size
+```

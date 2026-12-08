@@ -1,36 +1,31 @@
 # gitpretty
 
-> Make your git history beautiful
+> gitpretty (npm package `gitglow`) is a bash and Node command-line toolkit that adds gitmoji emoji to your git workflow: emoji commits, branches, merges, tags, stashes, pretty logs, a commit-message linter and a changelog generator.
 
-## What is gitpretty?
+Requires bash 4+, git and Node 18+. Install with `npm install -g gitglow` (provides the `gitpretty` command) or run `node bin/cli.js` from a clone.
 
-A collection of bash scripts and GitHub Actions that add emojis to your git workflow - commits, branches, tags, logs, and stashes.
+## Docs
 
-## Core Tools
+- [Getting started](docs/getting-started.md): install, first emoji commit, command table
+- [Examples](docs/examples.md): copy-paste recipes for commits, branches, logs, tags, lint and changelog
+- [Emoji guide](docs/EMOJI_GUIDE.md): every emoji and its meaning
+- [Safety](docs/SAFETY.md): safeguards built into the file-commit scripts
+- [Setup tutorial](docs/tutorials/SETUP.md)
+- [GitHub Actions tutorial](docs/tutorials/GITHUB_ACTIONS.md)
+- [Scenarios](docs/tutorials/SCENARIOS.md)
 
-- emoji-file-commits.sh - Add visible emojis to GitHub file browser
-- emoji-commit.sh - Smart commits with auto-emoji detection
-- emoji-log.sh - Beautiful git log viewer
-- emoji-stash.sh - Stash management with emojis
-- emoji-branch.sh - Create emoji-prefixed branches
-- emoji-merge.sh - Merge with emoji messages
-- emoji-tag.sh - Release tags with emojis
-- emoji-hooks.sh - Git hooks for auto-emoji
+## Examples
 
-## Quick Start
+- [examples/demo.sh](examples/demo.sh): runnable tour in a throwaway repo (commit, branch, merge, log graph, lint, changelog, stats)
 
-```bash
-git clone https://github.com/nirholas/gitpretty.git
-./gitpretty/emoji-file-commits.sh /path/to/repo
-```
+## Source
 
-## Links
+- [bin/cli.js](bin/cli.js): the `gitpretty` CLI, dispatches to the scripts
+- [scripts/](scripts): emoji-commit, smart-commit, emoji-log, emoji-branch, emoji-merge, emoji-tag, emoji-stash, emoji-hooks, commit-lint, changelog-gen, repo-stats, file-tree
+- [tests/](tests): `npm test` drives the real CLI and scripts against temporary git repositories
 
-- Repo: https://github.com/nirholas/gitpretty
-- Docs: docs/tutorials/SETUP.md
+## Optional
 
-## Links
-
-- Repository: https://github.com/nirholas/gitpretty
-- Author: https://github.com/nirholas
-- Full documentation: https://raw.githubusercontent.com/nirholas/gitpretty/main/llms-full.txt
+- [llms-full.txt](llms-full.txt): longer context for agents
+- [AGENTS.md](AGENTS.md): instructions for coding agents
+- [Repository](https://github.com/nirholas/gitpretty)
