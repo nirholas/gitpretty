@@ -78,7 +78,10 @@ echo "📝 Commits to merge:"
 git log --oneline HEAD.."$BRANCH" | head -10
 echo ""
 
-read -p "Proceed with merge? [y/N] " -n 1 -r
+# The default answer is no, so with no terminal to answer take the default
+# instead of failing on EOF.
+REPLY=""
+read -p "Proceed with merge? [y/N] " -n 1 -r || true
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     if [ -n "$SQUASH" ]; then
@@ -91,12 +94,13 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     fi
     
     echo ""
-    read -p "Delete branch $BRANCH? [y/N] " -n 1 -r
+    REPLY=""
+    read -p "Delete branch $BRANCH? [y/N] " -n 1 -r || true
     echo
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         git branch -d "$BRANCH"
         echo "🗑️  Branch deleted"
     fi
+else
+    echo "Merge cancelled"
 fi
-
-

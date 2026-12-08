@@ -53,13 +53,20 @@ echo "🏷️  Creating tag: $TAG"
 echo "   $EMOJI $MSG $VERSION"
 echo ""
 
-# Generate release notes
+# Release notes list the commits since the previous tag, or the latest commits
+# when there is no earlier tag.
+if PREVIOUS_TAG=$(git describe --tags --abbrev=0 2>/dev/null); then
+    RANGE="${PREVIOUS_TAG}..HEAD"
+else
+    RANGE="HEAD"
+fi
+
 NOTES=$(cat << EOF
 $EMOJI $MSG $VERSION
 
 ## What's New
 
-$(git log $(git describe --tags --abbrev=0 2>/dev/null || echo "HEAD~10")..HEAD --oneline --format="- %s" 2>/dev/null | head -20)
+$(git log "$RANGE" --format="- %s" 2>/dev/null | head -20)
 
 ---
 _Tagged with [aesthetics](https://github.com/nirholas/aesthetics)_
@@ -69,7 +76,10 @@ EOF
 echo "$NOTES"
 echo ""
 
-read -p "Create this tag? [y/N] " -n 1 -r
+# The default answer is no, so with no terminal to answer take the default
+# instead of failing on EOF.
+REPLY=""
+read -p "Create this tag? [y/N] " -n 1 -r || true
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     git tag -a "$TAG" -m "$EMOJI $MSG $VERSION"
@@ -78,6 +88,6 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
     echo ""
     echo "📤 Push with: git push origin $TAG"
     echo "🌐 Or push all tags: git push --tags"
+else
+    echo "Tag not created"
 fi
-
-

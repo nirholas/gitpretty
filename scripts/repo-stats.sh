@@ -57,9 +57,12 @@ progress_bar() {
     local width=30
     local filled=$((percent * width / 100))
     local empty=$((width - filled))
-    printf "["
-    printf "%${filled}s" | tr ' ' '█'
-    printf "%${empty}s" | tr ' ' '░'
+    # tr works on bytes, so it would split a multi-byte block character. Build
+    # the runs with parameter expansion instead.
+    local filled_str empty_str
+    printf -v filled_str "%${filled}s" ""
+    printf -v empty_str "%${empty}s" ""
+    printf "[%s%s" "${filled_str// /█}" "${empty_str// /░}"
     printf "] %3d%%" "$percent"
 }
 

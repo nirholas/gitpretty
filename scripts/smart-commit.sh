@@ -138,12 +138,18 @@ done <<< "$STAGED_FILES"
 
 # Generate scope if not provided
 if [[ -z "$SCOPE" ]]; then
-    # Try to infer scope from file paths
-    COMMON_DIR=$(echo "$STAGED_FILES" | head -1 | cut -d'/' -f1)
-    if [[ "$COMMON_DIR" == "src" ]]; then
-        COMMON_DIR=$(echo "$STAGED_FILES" | head -1 | cut -d'/' -f2)
-    fi
-    if [[ -n "$COMMON_DIR" && "$COMMON_DIR" != "." ]]; then
+    # Infer the scope from the first staged path: its top-level directory, or
+    # the directory under src/ when the path starts there. A file at the
+    # repository root has no directory, so it gets no scope.
+    FIRST_FILE=$(echo "$STAGED_FILES" | head -1)
+    if [[ "$FIRST_FILE" == */* ]]; then
+        COMMON_DIR="${FIRST_FILE%%/*}"
+        if [[ "$COMMON_DIR" == "src" ]]; then
+            REST="${FIRST_FILE#src/}"
+            if [[ "$REST" == */* ]]; then
+                COMMON_DIR="${REST%%/*}"
+            fi
+        fi
         SCOPE="$COMMON_DIR"
     fi
 fi

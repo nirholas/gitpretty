@@ -61,13 +61,16 @@ VALID_EMOJIS=(
     "🧱" "🧵" "🦺" "⭐" "🌟" "💎" "🔷" "🔶" "💠"
 )
 
-# Check if string starts with emoji
+# Check if the message starts with one of the VALID_EMOJIS. Matching is a plain
+# prefix comparison, so it behaves the same in a UTF-8 and in the C locale
+# (a bracket class would match single bytes there).
 has_emoji() {
-    local msg="$1"
-    # Check for common emoji patterns
-    if [[ "$msg" =~ ^[🎉✨🐛🔥📝🚀💄♻️🔧✅🔒⬆️⬇️🏗️📦🔀🚧🚑⏪💚👷📌🚨🗑️💩🌐💡🍻💬🗃️🔊🔇👥🚸📱🤡🥚🙈📸⚗️🔍🏷️🌱🚩🥅💫⚰️🧪👔🩺🧱🧵🦺⭐🌟💎🔷🔶💠] ]]; then
-        return 0
-    fi
+    local msg="$1" emoji
+    for emoji in "${VALID_EMOJIS[@]}"; do
+        if [[ "$msg" == "$emoji"* ]]; then
+            return 0
+        fi
+    done
     return 1
 }
 
@@ -108,27 +111,27 @@ PASS=0
 FAIL=0
 WARNINGS=0
 
-git log --oneline -n "$LAST" --format="%h|%s" | while IFS='|' read -r hash msg; do
+# Process substitution keeps the loop in this shell so the counters survive it.
+while IFS='|' read -r hash msg; do
     if has_emoji "$msg"; then
         echo -e "${GREEN}✓${NC} ${YELLOW}$hash${NC} $msg"
-        ((PASS++)) || true
+        PASS=$((PASS + 1))
     else
         echo -e "${RED}✗${NC} ${YELLOW}$hash${NC} $msg"
-        ((FAIL++)) || true
-        
+        FAIL=$((FAIL + 1))
+
         if [[ "$FIX" == "true" ]]; then
             suggested=$(suggest_emoji "$msg")
             echo -e "  ${BLUE}↳ Suggested: ${suggested} ${msg}${NC}"
         fi
     fi
-done
+done < <(git log -n "$LAST" --format="%h|%s")
 
 echo ""
 echo -e "${CYAN}══════════════════════════════════════════════════════════${NC}"
 
-# Count results
-PASS_COUNT=$(git log --oneline -n "$LAST" --format="%s" | grep -cE "^[🎉✨🐛🔥📝🚀💄♻️🔧✅🔒⬆️⬇️🏗️📦🔀🚧🚑⏪]" || true)
-FAIL_COUNT=$((LAST - PASS_COUNT))
+PASS_COUNT=$PASS
+FAIL_COUNT=$FAIL
 
 echo ""
 echo -e "  ${GREEN}Passed:${NC} $PASS_COUNT"

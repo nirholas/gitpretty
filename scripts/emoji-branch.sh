@@ -78,8 +78,10 @@ echo ""
 echo "💡 When you commit, use: git commit -m \"$EMOJI Your message\""
 echo ""
 
-# Create initial commit
-read -p "Create initial commit? [y/N] " -n 1 -r
+# Create initial commit. The default answer is no, so with no terminal to
+# answer (a pipeline, a script) take the default instead of failing on EOF.
+REPLY=""
+read -p "Create initial commit? [y/N] " -n 1 -r || true
 echo
 if [[ $REPLY =~ ^[Yy]$ ]]; then
     git commit --allow-empty -m "$EMOJI Start $PREFIX: $NAME"

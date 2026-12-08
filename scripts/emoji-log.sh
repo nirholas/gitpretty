@@ -96,12 +96,28 @@ format_detailed() {
 }
 
 format_graph() {
-    git log $LIMIT $ALL --graph --pretty=format:"%C(yellow)%h%C(reset)%C(auto)%d%C(reset) %s %C(dim)(%cr)%C(reset)" |
-    # Add emoji decorations to graph
-    sed 's/\* /🔸 /g' |
-    sed 's/|/│/g' |
-    sed 's/\\/╲/g' |
-    sed 's/\//╱/g'
+    # %x1f marks where the commit text starts. Only the graph drawing before it
+    # is rewritten, so slashes, pipes and asterisks in a subject stay intact.
+    # tformat terminates every line, including the last one.
+    local line prefix
+    git log $LIMIT $ALL --graph --pretty=tformat:"%x1f%C(yellow)%h%C(reset)%C(auto)%d%C(reset) %s %C(dim)(%cr)%C(reset)" |
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        if [[ "$line" == *$'\x1f'* ]]; then
+            prefix="${line%%$'\x1f'*}"
+            printf '%s%s\n' "$(decorate_graph "$prefix")" "${line#*$'\x1f'}"
+        else
+            printf '%s\n' "$(decorate_graph "$line")"
+        fi
+    done
+}
+
+decorate_graph() {
+    local g="$1"
+    g="${g//\*/🔸}"
+    g="${g//|/│}"
+    g="${g//\\/╲}"
+    g="${g//\//╱}"
+    printf '%s' "$g"
 }
 
 format_stats() {
