@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const { execSync } = require('child_process');
+const { spawnSync } = require('child_process');
 const path = require('path');
 
 const args = process.argv.slice(2);
@@ -58,25 +58,24 @@ if (command === 'version' || command === '--version' || command === '-v') {
   process.exit(0);
 }
 
+// Arguments go to bash as an argv array, never through a shell string, so
+// quotes, $, backticks and spaces in a commit message or path reach the script
+// exactly as typed.
+function runScript(script, scriptArgs) {
+  const result = spawnSync('bash', [script, ...scriptArgs], { stdio: 'inherit' });
+  if (result.error) {
+    console.error(`Could not run ${path.basename(script)}: ${result.error.message}`);
+    process.exit(1);
+  }
+  process.exit(result.status === null ? 1 : result.status);
+}
+
 if (command === 'beautify') {
-  const script = path.join(rootDir, 'emoji-file-commits.sh');
-  const targetPath = args[1] || '.';
-  try {
-    execSync(`bash "${script}" "${targetPath}"`, { stdio: 'inherit' });
-  } catch (e) {
-    process.exit(1);
-  }
+  runScript(path.join(rootDir, 'emoji-file-commits.sh'), [args[1] || '.']);
 } else if (commands[command]) {
-  const script = path.join(scriptsDir, commands[command]);
-  const restArgs = args.slice(1).map(a => `"${a}"`).join(' ');
-  try {
-    execSync(`bash "${script}" ${restArgs}`, { stdio: 'inherit' });
-  } catch (e) {
-    process.exit(1);
-  }
+  runScript(path.join(scriptsDir, commands[command]), args.slice(1));
 } else {
   console.error(`Unknown command: ${command}`);
   console.error('Run "gitpretty help" for usage');
   process.exit(1);
 }
-
