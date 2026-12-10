@@ -1,13 +1,22 @@
 {
     "name": "gitpretty",
-    "description": "\ud83c\udfa8 Add unique emoji commits to every file in a repository",
+    "description": "Emoji git commits CLI: gitpretty adds gitmoji to commits, branches, tags, stashes and logs, with a commit linter and changelog generator. Bash scripts with a Node launcher, npm package gitglow.",
     "version": "1.0.0",
     "publisher": "nirholas",
     "repository": "https://github.com/nirholas/gitpretty",
-    "language": "Shell",
+    "language": "Shell, JavaScript",
     "topics": [
-        "gitpretty",
-        "nirholas",
-        "open-source"
+        "bash",
+        "changelog-generator",
+        "claude-code-plugin",
+        "cli",
+        "commit-lint",
+        "conventional-commits",
+        "developer-tools",
+        "emoji",
+        "git",
+        "git-hooks",
+        "gitmoji",
+        "nodejs"
     ]
 }

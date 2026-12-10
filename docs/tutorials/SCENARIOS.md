@@ -128,7 +128,7 @@ git push
 ```bash
 # Set up GitHub Action to beautify on push
 mkdir -p .github/workflows
-cp ~/.gitpretty/.github/workflows/emoji-commits.yml .github/workflows/
+# Create emoji-commits.yml here from docs/tutorials/GITHUB_ACTIONS.md
 git add .github/workflows/
 git commit -m "🤖 Add auto-emoji workflow"
 git push
@@ -312,8 +312,8 @@ EOF
 ```bash
 # Only validate, don't auto-modify
 # Use commit-lint workflow without auto-beautify
-cp ~/.gitpretty/.github/workflows/commit-lint.yml .github/workflows/
-# Don't copy emoji-commits.yml
+# Create commit-lint.yml from docs/tutorials/GITHUB_ACTIONS.md
+# Don't create emoji-commits.yml
 ```
 
 ---

@@ -2,7 +2,11 @@
 
 ## Overview
 
-gitpretty: 🎨 Add unique emoji commits to every file in a repository
+gitpretty is a command-line toolkit of bash scripts and a Node launcher that adds gitmoji
+emoji to git commits, logs, branches, tags and hooks. It has no dependencies and makes no
+network requests. It runs git in the repository you point it at, and `gitpretty beautify`
+(`emoji-file-commits.sh`) modifies files by design, so run that one only in a repository you
+are willing to change. User text is passed to git as arguments, never through a shell string.
 
 ## Reporting a Vulnerability
 

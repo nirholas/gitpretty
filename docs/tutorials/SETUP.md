@@ -62,9 +62,9 @@ git commit -m "add login feature"
 For collaborative repos with conventional commits:
 
 ```bash
-# 1. Copy the GitHub Action to your repo
+# 1. Create .github/workflows/commit-lint.yml in your repo
+#    (the YAML is in docs/tutorials/GITHUB_ACTIONS.md)
 mkdir -p .github/workflows
-cp /path/to/gitpretty/.github/workflows/commit-lint.yml .github/workflows/
 
 # 2. Now PRs without emojis will be flagged
 # Team members can use emoji-commit.sh locally
@@ -88,8 +88,7 @@ cd /path/to/existing-repo
 Auto-emoji on every push:
 
 ```bash
-# Copy the workflow
-cp /path/to/gitpretty/.github/workflows/emoji-commits.yml .github/workflows/
+# Create .github/workflows/emoji-commits.yml from docs/tutorials/GITHUB_ACTIONS.md
 
 # Commits pushed to main will get emoji beautification
 ```

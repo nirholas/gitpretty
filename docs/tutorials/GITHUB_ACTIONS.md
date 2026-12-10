@@ -4,6 +4,8 @@ Automate emoji commits and workflows with GitHub Actions.
 
 ## 📋 Available Workflows
 
+This repository does not ship ready-made workflow files. Create each file under `.github/workflows/` in your own repository from the YAML shown below, with a checkout of gitpretty available to the job.
+
 ### 1. Auto Emoji Commits (`emoji-commits.yml`)
 
 Automatically beautifies commits when pushed to main.
@@ -13,12 +15,7 @@ Automatically beautifies commits when pushed to main.
 - Runs `emoji-file-commits.sh` to add emojis to all files
 - Commits changes back to the repo
 
-**Installation:**
-```bash
-# Copy to your repo
-mkdir -p .github/workflows
-cp gitpretty/.github/workflows/emoji-commits.yml .github/workflows/
-```
+**Installation:** create `.github/workflows/emoji-commits.yml` in your repo with the configuration below.
 
 **Configuration:**
 ```yaml
@@ -61,10 +58,7 @@ Validates that PR commits follow emoji conventions.
 - Checks each commit message for emoji prefix
 - Fails if commits lack emojis (with helpful message)
 
-**Installation:**
-```bash
-cp gitpretty/.github/workflows/commit-lint.yml .github/workflows/
-```
+**Installation:** create `.github/workflows/commit-lint.yml` in your repo with the configuration below.
 
 **Configuration:**
 ```yaml
@@ -117,10 +111,7 @@ Generates changelog from emoji commits on release.
 - Groups commits by emoji type
 - Updates CHANGELOG.md automatically
 
-**Installation:**
-```bash
-cp gitpretty/.github/workflows/changelog.yml .github/workflows/
-```
+**Installation:** there is no ready-made file for this one. Call `scripts/changelog-gen.sh` from your own release job.
 
 ---
 

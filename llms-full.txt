@@ -4,11 +4,15 @@
 
 ## Overview
 
-gitpretty is a toolkit of bash scripts and GitHub Actions that transform plain git workflows into visually appealing, emoji-enhanced experiences.
+gitpretty is a toolkit of bash scripts with a Node launcher (`gitpretty`, npm package `gitglow`) that adds gitmoji emoji to commits, branches, merges, tags, stashes and logs.
 
 ## Installation
 
+Requires bash 4+, git and Node 22.20+ (or 24.5+), as set in `engines` in package.json.
+
 ```bash
+npm install -g gitglow        # provides the `gitpretty` command
+# or from source:
 git clone https://github.com/nirholas/gitpretty.git ~/.gitpretty
 chmod +x ~/.gitpretty/*.sh ~/.gitpretty/scripts/*.sh
 ```
@@ -78,9 +82,9 @@ Merge branches with emoji messages based on branch type.
 ### emoji-tag.sh
 Create release tags with emoji prefixes.
 ```bash
-./scripts/emoji-tag.sh v1.0.0 major   # → 💥 v1.0.0
-./scripts/emoji-tag.sh v1.1.0 minor   # → ✨ v1.1.0
-./scripts/emoji-tag.sh v1.1.1 patch   # → 🐛 v1.1.1
+./scripts/emoji-tag.sh 1.0.0 major   # → tag v1.0.0, 💥 Breaking Release
+./scripts/emoji-tag.sh 1.1.0 minor   # → tag v1.1.0, ✨ Feature Release
+./scripts/emoji-tag.sh 1.1.1 patch   # → tag v1.1.1, 🐛 Patch Release
 ```
 
 ### emoji-hooks.sh
@@ -98,14 +102,7 @@ Hooks installed:
 
 ## GitHub Actions
 
-### emoji-commits.yml
-Auto-beautify on push to main.
-
-### commit-lint.yml
-Validate PR commits have emoji prefixes.
-
-### changelog.yml
-Generate changelog grouped by emoji type on release.
+No workflow files are committed to this repository. docs/tutorials/GITHUB_ACTIONS.md has example workflows (auto-beautify on push, validate PR commit emoji, changelog on release) that you create in your own repository.
 
 ## Emoji Reference
 

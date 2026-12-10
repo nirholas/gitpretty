@@ -1,8 +1,6 @@
-# ✨ gitpretty
+# gitpretty
 
-> Make your git history beautiful with emojis and smart commits
-
-gitpretty is a command-line toolkit (npm package `gitglow`, command `gitpretty`) that adds gitmoji emoji to your git workflow: emoji commits, branches, merges, tags, stashes, pretty logs, a commit-message linter and a changelog generator. Requires bash 4+, git and Node 18+.
+gitpretty is a command-line toolkit that adds gitmoji emoji to your git workflow: emoji commits, branches, merges, tags, stashes, pretty logs, a commit-message linter and a changelog generator. It is written in bash with a Node launcher, published on npm as `gitglow` (the command is `gitpretty`). It needs bash 4+, git and Node.js 22.20+ (or 24.5+, as set in `engines` in `package.json`).
 
 [![npm](https://img.shields.io/badge/npm-gitglow-red.svg)](https://npmjs.com/package/gitglow)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -102,9 +100,10 @@ The script automatically detects the commit type from your message:
 For more descriptive, conventional commit messages:
 
 ```bash
-# Basic: type + description. The scope is inferred from the staged paths.
+# Basic: type + description. The scope is inferred from the staged paths:
+# the first staged directory, looking inside src/ (no scope for root files).
 git add -A && ~/.gitpretty/scripts/smart-commit.sh feat "add user authentication"
-# Result: ✨ feat(src): Add user authentication
+# Result: ✨ feat(auth): Add user authentication (staged file: src/auth/login.ts)
 
 # With scope: type + scope + description
 git add -A && ~/.gitpretty/scripts/smart-commit.sh feat auth "add OAuth2 login"
@@ -151,7 +150,7 @@ staged files and a change summary.
 |--------|--------------|---------|
 | `emoji-branch.sh` | Create pretty branch names | `~/.gitpretty/scripts/emoji-branch.sh feature login-page` |
 | `emoji-merge.sh` | Merge with emoji message | `~/.gitpretty/scripts/emoji-merge.sh feature/auth` |
-| `emoji-tag.sh` | Create tagged releases | `~/.gitpretty/scripts/emoji-tag.sh v1.0.0 major` |
+| `emoji-tag.sh` | Create tagged releases | `~/.gitpretty/scripts/emoji-tag.sh 1.0.0 major` |
 
 ### Viewing History
 
@@ -196,8 +195,8 @@ cd /path/to/your-repo
 
 # Now every commit gets auto-emoji!
 git commit -m "add feature"
-# 🪝 Auto-added: ✨
-# ✨ Add feature
+# 🪝 Auto-added emoji: ✨
+# 🥳 Committed: ✨ add feature
 ```
 
 ---
@@ -238,6 +237,42 @@ git st list                       # Pretty stash list
 - [GitHub Actions](docs/tutorials/GITHUB_ACTIONS.md)
 - [Scenarios](docs/tutorials/SCENARIOS.md)
 - [Emoji Guide](docs/EMOJI_GUIDE.md)
+
+---
+
+## FAQ
+
+### What is gitpretty?
+
+A command-line toolkit that adds gitmoji emoji to your git workflow: emoji commits, branches, merges, tags, stashes, pretty logs, a commit-message linter and a changelog generator. It is a set of bash scripts behind a Node launcher.
+
+### How do I install gitpretty?
+
+Run `npm install -g gitglow`. The npm package is named `gitglow` and provides the `gitpretty` command. From source, clone the repository and run `node bin/cli.js <command>`; no build step is needed. See [Installation](#-installation).
+
+### What does it need?
+
+bash 4 or newer, git, and Node.js 22.20 or newer (or 24.5 and newer), as set in the `engines` field of `package.json`.
+
+### How does it choose the emoji for a commit?
+
+`gitpretty commit` reads keywords in your message (add or feat, fix or bug, docs, style, refactor, test, config, security, deploy, remove) or an explicit prefix such as `feat:`. `smart-commit.sh` maps conventional types such as `feat`, `fix` and `docs` to their emoji, as listed under [Commit types](#smart-commit-detailed-messages). The full list is in the [Emoji guide](docs/EMOJI_GUIDE.md).
+
+### Can I try it without touching my repository?
+
+Yes. `bash examples/demo.sh` creates a temporary repository, makes emoji commits, branches and merges, prints the log graph, lints the history, generates a changelog and prints statistics, then deletes the repository. It never touches your git configuration.
+
+### Does it rewrite my history?
+
+Not by default. The commit, branch, merge, tag and stash commands only create new objects. `gitpretty beautify` is the exception: it adds a trailing newline to every tracked file and makes one emoji commit per file, so it modifies files. See [docs/SAFETY.md](docs/SAFETY.md).
+
+### Can it lint commit messages and generate a changelog?
+
+Yes. `scripts/commit-lint.sh` checks that commits start with an emoji (`--strict` makes a violation fail), and `scripts/changelog-gen.sh` groups emoji commits by category and can emit JSON with `--format json`.
+
+### Is it a Claude Code plugin too?
+
+The repository includes a Claude Code plugin definition in `plugins/gitpretty-emoji-git` with an emoji git workflow skill. For coding agents there are also [AGENTS.md](AGENTS.md) and [llms.txt](llms.txt).
 
 ---
 

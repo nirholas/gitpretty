@@ -1,6 +1,6 @@
 # Getting started with gitpretty
 
-gitpretty adds gitmoji emoji to your git workflow: commits, branches, merges, tags, stashes, pretty logs, a commit linter and a changelog generator. It is a Node CLI wrapper (`gitpretty`) around bash scripts, so you need `bash` 4 or newer, `git` and Node 18 or newer.
+gitpretty adds gitmoji emoji to your git workflow: commits, branches, merges, tags, stashes, pretty logs, a commit linter and a changelog generator. It is a Node CLI wrapper (`gitpretty`) around bash scripts, so you need `bash` 4 or newer, `git` and Node 22.20 or newer (or 24.5 and newer, as set in `engines`).
 
 ## Install
 

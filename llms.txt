@@ -2,30 +2,30 @@
 
 > gitpretty (npm package `gitglow`) is a bash and Node command-line toolkit that adds gitmoji emoji to your git workflow: emoji commits, branches, merges, tags, stashes, pretty logs, a commit-message linter and a changelog generator.
 
-Requires bash 4+, git and Node 18+. Install with `npm install -g gitglow` (provides the `gitpretty` command) or run `node bin/cli.js` from a clone.
+Requires bash 4+, git and Node 22.20+ (or 24.5+). Install with `npm install -g gitglow` (provides the `gitpretty` command) or run `node bin/cli.js` from a clone.
 
 ## Docs
 
-- [Getting started](docs/getting-started.md): install, first emoji commit, command table
-- [Examples](docs/examples.md): copy-paste recipes for commits, branches, logs, tags, lint and changelog
-- [Emoji guide](docs/EMOJI_GUIDE.md): every emoji and its meaning
-- [Safety](docs/SAFETY.md): safeguards built into the file-commit scripts
-- [Setup tutorial](docs/tutorials/SETUP.md)
-- [GitHub Actions tutorial](docs/tutorials/GITHUB_ACTIONS.md)
-- [Scenarios](docs/tutorials/SCENARIOS.md)
+- [Getting started](https://github.com/nirholas/gitpretty/blob/main/docs/getting-started.md): install, first emoji commit, command table
+- [Examples](https://github.com/nirholas/gitpretty/blob/main/docs/examples.md): copy-paste recipes for commits, branches, logs, tags, lint and changelog
+- [Emoji guide](https://github.com/nirholas/gitpretty/blob/main/docs/EMOJI_GUIDE.md): every emoji and its meaning
+- [Safety](https://github.com/nirholas/gitpretty/blob/main/docs/SAFETY.md): safeguards built into the file-commit scripts
+- [Setup tutorial](https://github.com/nirholas/gitpretty/blob/main/docs/tutorials/SETUP.md)
+- [GitHub Actions tutorial](https://github.com/nirholas/gitpretty/blob/main/docs/tutorials/GITHUB_ACTIONS.md)
+- [Scenarios](https://github.com/nirholas/gitpretty/blob/main/docs/tutorials/SCENARIOS.md)
 
 ## Examples
 
-- [examples/demo.sh](examples/demo.sh): runnable tour in a throwaway repo (commit, branch, merge, log graph, lint, changelog, stats)
+- [examples/demo.sh](https://github.com/nirholas/gitpretty/blob/main/examples/demo.sh): runnable tour in a throwaway repo (commit, branch, merge, log graph, lint, changelog, stats)
 
 ## Source
 
-- [bin/cli.js](bin/cli.js): the `gitpretty` CLI, dispatches to the scripts
-- [scripts/](scripts): emoji-commit, smart-commit, emoji-log, emoji-branch, emoji-merge, emoji-tag, emoji-stash, emoji-hooks, commit-lint, changelog-gen, repo-stats, file-tree
-- [tests/](tests): `npm test` drives the real CLI and scripts against temporary git repositories
+- [bin/cli.js](https://github.com/nirholas/gitpretty/blob/main/bin/cli.js): the `gitpretty` CLI, dispatches to the scripts
+- [scripts/](https://github.com/nirholas/gitpretty/tree/main/scripts): emoji-commit, smart-commit, emoji-log, emoji-branch, emoji-merge, emoji-tag, emoji-stash, emoji-hooks, commit-lint, changelog-gen, repo-stats, file-tree
+- [tests/](https://github.com/nirholas/gitpretty/tree/main/tests): `npm test` drives the real CLI and scripts against temporary git repositories
 
 ## Optional
 
-- [llms-full.txt](llms-full.txt): longer context for agents
-- [AGENTS.md](AGENTS.md): instructions for coding agents
+- [llms-full.txt](https://github.com/nirholas/gitpretty/blob/main/llms-full.txt): longer context for agents
+- [AGENTS.md](https://github.com/nirholas/gitpretty/blob/main/AGENTS.md): instructions for coding agents
 - [Repository](https://github.com/nirholas/gitpretty)
