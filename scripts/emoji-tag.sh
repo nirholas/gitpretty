@@ -20,7 +20,7 @@ usage() {
     echo "  rc         🎯 Release candidate"
     echo ""
     echo "Examples:"
-    echo "  $0 1.0.0              # Default: ✨ Release"
+    echo "  $0 1.0.0              # Default: ✨ Release (a leading v is accepted)"
     echo "  $0 2.0.0 major        # 💥 Breaking release"
     echo "  $0 1.1.0 minor        # ✨ Feature release"
     echo "  $0 1.0.1 patch        # 🐛 Patch release"
@@ -32,7 +32,7 @@ if [ "$1" == "-h" ] || [ "$1" == "--help" ] || [ -z "$1" ]; then
     usage
 fi
 
-VERSION="$1"
+VERSION="${1#v}"
 TYPE="${2:-minor}"
 
 # Map type to emoji and message

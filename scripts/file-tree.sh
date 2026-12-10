@@ -174,7 +174,7 @@ print_tree() {
     local i=0
     
     for item in "${items[@]}"; do
-        ((i++))
+        i=$((i + 1))
         local name=$(basename "$item")
         local icon=$(get_icon "$item")
         local connector="├──"

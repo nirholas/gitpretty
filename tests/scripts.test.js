@@ -103,6 +103,14 @@ test('tag release notes stop at the previous tag', () => {
   });
 });
 
+test('tag accepts a version that already starts with v instead of creating vv1.0.0', () => {
+  withRepo([{ file: 'a.txt', message: `${SPARKLES} change` }], (dir) => {
+    const r = cli(dir, ['tag', 'v1.0.0', 'major'], { input: 'y' });
+    assert.equal(r.status, 0, r.output);
+    assert.equal(git(dir, 'tag'), 'v1.0.0');
+  });
+});
+
 test('tag creates an annotated tag when the answer is y', () => {
   withRepo([{ file: 'a.txt', message: `${SPARKLES} change` }], (dir) => {
     const r = cli(dir, ['tag', '2.0.0', 'major'], { input: 'y' });
@@ -284,5 +292,17 @@ test('hooks install, report status and uninstall', () => {
     git(dir, 'commit', '-q', '-m', 'add a feature');
     assert.equal(git(dir, 'log', '-1', '--format=%s'), `${SPARKLES} add a feature`);
     assert.equal(cli(dir, ['hooks', 'uninstall']).status, 0);
+  });
+});
+
+// ---------------------------------------------------------------- file-tree
+
+test('file-tree lists the files and exits 0', () => {
+  withRepo([{ file: 'src/app.js', message: `${SPARKLES} add app` }, { file: 'README.md', message: `${SPARKLES} add readme` }], (dir) => {
+    const r = script(dir, 'file-tree.sh');
+    assert.equal(r.status, 0, r.output);
+    const out = plain(r.stdout);
+    assert.ok(out.includes('README.md'), out);
+    assert.ok(out.includes('app.js'), out);
   });
 });
