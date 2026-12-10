@@ -38,6 +38,6 @@
   },
   "homepage": "https://github.com/nirholas/gitpretty#readme",
   "engines": {
-    "node": ">=18"
+    "node": "^22.20.0 || >=24.5.0"
   }
 }
